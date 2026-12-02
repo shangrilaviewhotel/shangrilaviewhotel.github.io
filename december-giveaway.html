@@ -5,7 +5,7 @@
  for(let n=1;n<=1000;n++){const option=document.createElement("option");option.value=String(n);option.textContent=String(n);select.appendChild(option);}
  const button=document.getElementById("send");
  button.type="button";
- button.textContent="CONTINUE TO WHATSAPP";
+ button.textContent="SEND ENTRY ON WHATSAPP";
  button.addEventListener("click",function(){
    const name=document.getElementById("name").value.trim();
    const guess=Number(select.value);
@@ -15,9 +15,9 @@
      return;
    }
    const message="Hello, I am submitting my entry for the Shangri-La View Hotel ₦100,000 December Guess & Win.\nName: "+name+"\nMy selected number: "+guess;
-   const whatsappUrl="https://api.whatsapp.com/send?phone=2348037093649&text="+encodeURIComponent(message);
-   status.textContent="Opening WhatsApp. Please press Send there to submit your entry.";
-   window.location.assign(whatsappUrl);
+   const whatsappUrl="https://wa.me/2348037093649?text="+encodeURIComponent(message);
+   status.textContent="Opening WhatsApp. Tap Send in WhatsApp to submit your entry.";
+   window.location.href=whatsappUrl;
  });
 })();
 </script></body></html>
