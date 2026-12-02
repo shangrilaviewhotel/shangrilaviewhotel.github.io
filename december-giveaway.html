@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Take part in the Shangri-La View Hotel December Guess the Right Number giveaway for a chance to win ₦100,000.">
+<meta name="robots" content="index,follow"><link rel="canonical" href="https://shangrilaviewhotel.github.io/december-giveaway.html">
+<link rel="icon" href="hlogo.png" type="image/png">
+<title>December Guess &amp; Win ₦100,000 | Shangri-La View Hotel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-functions-compat.js"></script>
+<style>
+:root{--bg:#090707;--gold:#d2b477;--cream:#f7f2e9;--muted:#c0b5a8;--red:#842334}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font:15px/1.65 Inter,Arial,sans-serif}a{color:inherit}
+.wrap{width:min(980px,calc(100% - 34px));margin:auto}.top{padding:22px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:Georgia,serif;font-size:19px}.brand img{width:42px;height:42px;border-radius:50%;border:1px solid var(--gold)}.home{color:var(--gold);font-size:12px;text-decoration:none}
+.hero{min-height:340px;position:relative;display:flex;align-items:flex-end;overflow:hidden;border:1px solid rgba(210,180,119,.3);background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.35)),linear-gradient(0deg,rgba(0,0,0,.7),transparent),url('hotelEN.jpg') center 48%/cover}
+.hero-inner{padding:38px 30px;position:relative;width:100%}.eyebrow{color:var(--gold);letter-spacing:.23em;text-transform:uppercase;font-size:10px;font-weight:700}
+h1{font:600 clamp(42px,8vw,76px)/.9 'Cormorant Garamond',Georgia,serif;margin:14px 0;color:#fff;max-width:700px}.prize{font-weight:800;color:var(--gold);font-size:clamp(36px,7vw,62px);line-height:1.1;letter-spacing:-.04em}.hero p{max-width:560px;color:#eee4d7;margin:12px 0 0}
+.panel{max-width:700px;margin:30px auto 64px;padding:clamp(22px,5vw,42px);background:linear-gradient(145deg,#1a1112,#100b0c);border:1px solid rgba(210,180,119,.28);box-shadow:0 18px 55px rgba(0,0,0,.28)}
+.panel h2{font:600 34px/1.05 'Cormorant Garamond',Georgia,serif;margin:0 0 8px}.muted{color:var(--muted);font-size:13px}
+.field{margin:18px 0}.field label{display:block;color:var(--gold);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:7px}
+input{width:100%;padding:14px 13px;background:#090707;color:#fff;border:1px solid rgba(210,180,119,.35);border-radius:4px;font:inherit;outline:none}input:focus{border-color:var(--gold)}input:disabled{opacity:.65}
+button,.button{border:0;border-radius:3px;background:var(--red);color:#fff;padding:14px 20px;font:700 12px Inter,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;min-height:48px}
+button:disabled{opacity:.5;cursor:not-allowed}.gold{background:var(--gold);color:#171011}.full{width:100%}.step{padding-top:15px;border-top:1px solid rgba(210,180,119,.18);margin-top:20px}
+.notice{padding:13px 15px;background:rgba(210,180,119,.09);border-left:2px solid var(--gold);color:#e8dece;font-size:12px;margin:16px 0}
+#guessStep,#result{display:none}.status{margin-top:16px;padding:14px;border:1px solid rgba(210,180,119,.25);font-size:13px;display:none;white-space:pre-wrap}.status.show{display:block}.status.error{border-color:#b84b5b;color:#ffc5cc}.status.success{border-color:#4a9b72;color:#c5f0d6}
+.rules{max-width:700px;margin:-38px auto 60px;color:var(--muted);font-size:12px}.rules h3{color:var(--gold);font-size:12px;letter-spacing:.12em;text-transform:uppercase}footer{text-align:center;padding:26px 15px;border-top:1px solid rgba(210,180,119,.16);color:#93897f;font-size:11px}
+#recaptcha-container{margin:14px 0;min-height:0;overflow:hidden}@media(max-width:600px){.top{padding:15px 0}.brand{font-size:16px}.hero{min-height:370px}.hero-inner{padding:28px 20px}.panel{margin:20px auto 58px}.home{font-size:11px}}
+</style>
+</head>
+<body>
+<header class="wrap top"><a class="brand" href="index.html"><img src="hlogo.png" alt=""><span>Shangri-La View Hotel</span></a><a class="home" href="index.html">← HOTEL HOME</a></header>
+<main class="wrap">
+<section class="hero" aria-label="Shangri-La View Hotel December giveaway"><div class="hero-inner"><div class="eyebrow">December 2026 · Shangri-La View Hotel presents</div><h1>GUESS THE<br>RIGHT NUMBER</h1><div class="prize">₦100,000</div><p>Be the first person to guess the exact number and win the cash prize. One number. One verified phone number. One chance.</p></div></section>
+<section class="panel">
+<div class="eyebrow">The December Giveaway</div><h2>Can you get it right?</h2><p class="muted">Choose one number from 1 to 1,000. Verify your mobile number, submit your guess and see your result.</p>
+<div class="notice">The first eligible participant to submit the exact secret number wins ₦100,000. The winning number will not be shown on this page.</div>
+<div id="phoneStep">
+<div class="field"><label for="playerName">Your full name</label><input id="playerName" maxlength="80" autocomplete="name" placeholder="Enter your name"></div>
+<div class="field"><label for="phoneNumber">Mobile number</label><input id="phoneNumber" type="tel" inputmode="tel" autocomplete="tel" placeholder="+2348012345678"></div>
+<div id="recaptcha-container"></div><button id="sendCode" class="full" type="button">Verify phone number</button>
+<p class="muted">We send a one-time SMS code to help enforce one entry per verified phone number. Standard SMS charges may apply.</p>
+</div>
+<div id="otpStep" class="step" style="display:none"><div class="field"><label for="otpCode">SMS verification code</label><input id="otpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="Enter 6-digit code"></div><button id="verifyCode" class="full gold" type="button">Confirm code</button></div>
+<div id="guessStep" class="step"><p class="muted" id="verifiedAs"></p><div class="field"><label for="guessNumber">Your one number (1–1,000)</label><input id="guessNumber" type="number" inputmode="numeric" min="1" max="1000" step="1" placeholder="Enter one number"></div><button id="submitGuess" class="full" type="button">Submit my final guess</button><p class="muted">Please check carefully. Once submitted, your guess cannot be changed.</p></div>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<div id="result" class="step"><h2 id="resultTitle">Entry received</h2><p id="resultText" class="muted"></p><a id="whatsappWinner" class="button gold full" href="#" target="_blank" rel="noopener" style="display:none">Send winning screenshot to the hotel</a><p id="screenshotHint" class="muted" style="display:none;margin-top:12px">Take a screenshot of this winning confirmation, then attach it in WhatsApp. The hotel will verify your entry before awarding the prize.</p></div>
+</section>
+<section class="rules"><h3>Competition rules</h3><ol>
+<li>Choose one whole number from 1 to 1,000.</li><li>One entry is allowed per verified mobile number.</li><li>The first valid exact guess recorded by the competition system wins.</li><li>Incorrect guesses cannot be changed or resubmitted.</li><li>The competition closes when the first correct guess is confirmed.</li><li>The hotel will verify the winning entry before paying the ₦100,000 prize.</li><li>By entering, you agree that the hotel may contact you about your entry.</li>
+</ol><p>For general enquiries, contact Shangri-La View Hotel through the official website.</p></section>
+</main><footer>Shangri-La View Hotel · Port Harcourt · <a href="index.html">Return to hotel website</a></footer>
+<script>
+const firebaseConfig={apiKey:"AIzaSyDhwIAmuZrY5Xqo6Ql7LDKxrPiklpG5GTE",authDomain:"shangrila-booking.firebaseapp.com",projectId:"shangrila-booking",storageBucket:"shangrila-booking.firebasestorage.app",messagingSenderId:"981170210173",appId:"1:981170210173:web:4d74cb3f6109fe1c0a3814",measurementId:"G-ZYB3J8BW72"};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),functions=firebase.app().functions("us-central1"),$=id=>document.getElementById(id);
+let recaptcha=null,confirmation=null,verifiedPhone=null,playerName="";
+function showStatus(message,type=""){const box=$("status");box.textContent=message;box.className="status show "+type}
+function normalisePhone(raw){let p=String(raw||"").replace(/[\s()\-]/g,"");if(/^0\d{10}$/.test(p))p="+234"+p.slice(1);else if(/^234\d{10}$/.test(p))p="+"+p;return /^\+[1-9]\d{7,14}$/.test(p)?p:null}
+function friendlyError(error){const code=error&&error.code||"";if(code.includes("already-exists"))return "This phone number has already used its one entry.";if(code.includes("failed-precondition"))return "The competition is not ready or has already been won. Please contact the hotel.";if(code.includes("resource-exhausted"))return "Too many requests. Please try again later.";if(code.includes("permission-denied"))return "This entry could not be accepted. Please contact the hotel.";return error&&error.message?error.message:"Something went wrong. Please try again."}
+async function setupRecaptcha(){if(recaptcha)return;recaptcha=new firebase.auth.RecaptchaVerifier("recaptcha-container",{size:"normal"},auth);await recaptcha.render()}
+$("sendCode").addEventListener("click",async()=>{const name=$("playerName").value.trim(),phone=normalisePhone($("phoneNumber").value);if(name.length<2){showStatus("Please enter your full name.","error");return}if(!phone){showStatus("Enter a valid mobile number, including country code. Example: +2348012345678.","error");return}playerName=name;$("sendCode").disabled=true;try{await setupRecaptcha();confirmation=await auth.signInWithPhoneNumber(phone,recaptcha);verifiedPhone=phone;$("otpStep").style.display="block";showStatus("A verification code has been sent. Enter the code to continue.","success")}catch(error){if(recaptcha){try{recaptcha.clear()}catch(e){}recaptcha=null}showStatus(friendlyError(error),"error")}finally{$("sendCode").disabled=false}});
+$("verifyCode").addEventListener("click",async()=>{const code=$("otpCode").value.trim();if(!/^\d{6}$/.test(code)){showStatus("Enter the 6-digit SMS code.","error");return}$("verifyCode").disabled=true;try{await confirmation.confirm(code);$("phoneStep").style.display="none";$("otpStep").style.display="none";$("guessStep").style.display="block";$("verifiedAs").textContent="Phone verified: "+verifiedPhone;showStatus("Phone verified. You may now submit one final guess.","success")}catch(error){showStatus("The code could not be verified. Check it and try again.","error")}finally{$("verifyCode").disabled=false}});
+$("submitGuess").addEventListener("click",async()=>{const guess=Number($("guessNumber").value);if(!Number.isInteger(guess)||guess<1||guess>1000){showStatus("Choose a whole number from 1 to 1,000.","error");return}if(!auth.currentUser){showStatus("Your phone verification session has expired. Refresh and verify again.","error");return}$("submitGuess").disabled=true;try{await auth.currentUser.getIdToken(true);const submit=functions.httpsCallable("submitDecemberGuess"),response=await submit({name:playerName,guess});$("guessStep").style.display="none";$("result").style.display="block";if(response.data.status==="winner"){$("resultTitle").textContent="YOU GOT IT RIGHT!";$("resultText").textContent="Your guess is the winning number. Your entry reference is "+response.data.reference+". Take a screenshot of this confirmation and send it to Shangri-La View Hotel on WhatsApp. The hotel will verify your entry before awarding ₦100,000.";const msg=encodeURIComponent("Hello Shangri-La View Hotel. I have received a winning confirmation for the December Guess the Right Number giveaway. My entry reference is "+response.data.reference+". I am attaching my screenshot for verification.");$("whatsappWinner").href="https://wa.me/2348037093649?text="+msg;$("whatsappWinner").style.display="flex";$("screenshotHint").style.display="block";showStatus("Winning confirmation recorded successfully.","success")}else if(response.data.status==="closed"){$("resultTitle").textContent="THE GIVEAWAY HAS CLOSED";$("resultText").textContent="A correct guess has already been recorded. Thank you for participating.";showStatus("Competition closed","")}else{$("resultTitle").textContent="GUESS RECORDED";$("resultText").textContent="Thank you for participating. Your one guess has been recorded. The winning number is not revealed. Follow Shangri-La View Hotel for the winner announcement.";showStatus("Your entry has been securely recorded.","success")}}catch(error){showStatus(friendlyError(error),"error");$("submitGuess").disabled=false}});
+</script>
+</body></html>
