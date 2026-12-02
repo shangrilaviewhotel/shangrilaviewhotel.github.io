@@ -4,6 +4,7 @@
  const select=document.getElementById("guess");
  for(let n=1;n<=1000;n++){const option=document.createElement("option");option.value=String(n);option.textContent=String(n);select.appendChild(option);}
  const button=document.getElementById("send");
+ button.textContent="SEND ENTRY ON WHATSAPP";
  button.addEventListener("click",function(){
    const name=document.getElementById("name").value.trim();
    const guess=Number(select.value);
@@ -12,17 +13,14 @@
      status.textContent="Enter your name and choose a number from 1 to 1,000.";
      return;
    }
-   button.disabled=true;
-   button.textContent="OPENING COUNTDOWN...";
-   const entry={requestId:(window.crypto&&window.crypto.randomUUID)?window.crypto.randomUUID():"g"+Date.now().toString(36)+Math.random().toString(36).slice(2),name:name,guess:guess};
-   try{sessionStorage.setItem("decemberGiveawayPending",JSON.stringify(entry));}catch(storageError){}
-   // Navigation is deliberately independent of Firebase and browser storage.
-   window.location.href="giveaway-countdown.html?registering=1";
-   window.setTimeout(function(){
-     button.disabled=false;
-     button.textContent="SUBMIT MY GUESS";
-     status.textContent="If the countdown did not open, tap Submit again.";
-   },2500);
+   const message="Hello, I am submitting my entry for the Shangri-La View Hotel ₦100,000 December Guess & Win.\nName: "+name+"\nMy selected number: "+guess;
+   const whatsappUrl="https://wa.me/2348110844173?text="+encodeURIComponent(message);
+   const whatsappWindow=window.open(whatsappUrl,"_blank");
+   if(!whatsappWindow){
+     window.location.href=whatsappUrl;
+     return;
+   }
+   status.textContent="WhatsApp is open with your entry details. Please tap Send in WhatsApp to submit your entry.";
  });
 })();
 </script></body></html>
