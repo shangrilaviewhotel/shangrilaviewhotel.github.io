@@ -266,6 +266,7 @@ body { margin: 0; font-family: var(--font-body); background: var(--paper); color
     <a class="nav-link" data-view="rooms" onclick="showView('rooms')">🛏️ Rooms</a>
     <a class="nav-link" data-view="bookings" onclick="showView('bookings')">📅 Bookings</a>
     <a class="nav-link" data-view="guests" onclick="showView('guests')">👥 Guests</a>
+    <a class="nav-link" data-view="giveaway" onclick="showView('giveaway')">🎁 Guess &amp; Win Players</a>
     <a class="nav-link" data-view="settings" onclick="showView('settings')">⚙️ Settings</a>
      <a class="nav-link"
    data-view="ai"
@@ -391,6 +392,26 @@ body { margin: 0; font-family: var(--font-body); background: var(--paper); color
       </div>
     </div>
 
+    <!-- ---------------- GUESS & WIN PLAYERS VIEW ---------------- -->
+    <div class="view" id="view-giveaway">
+      <h1 class="page-title">Guess &amp; Win Players</h1>
+      <p class="page-sub" id="giveawayCountLabel">Connecting to giveaway entries…</p>
+      <div class="toolbar">
+        <div>
+          <strong>December Giveaway</strong>
+          <div style="font-size:12px;color:var(--ink-muted);margin-top:4px;">Entries update automatically when participants submit their names and guesses.</div>
+        </div>
+        <button class="btn btn--ghost" type="button" onclick="loadGiveawayEntries()">Refresh list</button>
+      </div>
+      <div class="table-wrap">
+        <table style="min-width:560px;">
+          <thead><tr><th>Player / Entry</th><th>Participant name</th><th>Chosen number</th><th>Date submitted</th></tr></thead>
+          <tbody id="giveawayEntriesTable"><tr><td colspan="4" class="empty-msg">Loading entries…</td></tr></tbody>
+        </table>
+      </div>
+      <p style="font-size:12px;color:var(--ink-muted);margin-top:12px;">The winning number is not displayed in this list.</p>
+    </div>
+
     <!-- ---------------- SETTINGS VIEW (placeholder — next phase) ---------------- -->
     <div class="view" id="view-settings">
       <h1 class="page-title">Settings</h1>
@@ -507,6 +528,7 @@ auth.onAuthStateChanged(async (user) => {
     loadDashboard();
     loadRooms();
     seedInitialRooms();
+    loadGiveawayEntries();
   }
   if (!adminSyncLoaded) {
     adminSyncLoaded = true;
@@ -525,6 +547,55 @@ function showView(name) {
   document.getElementById('view-' + name).classList.add('active');
   document.querySelectorAll('.nav-link').forEach(l => l.classList.toggle('active', l.dataset.view === name));
   if (name === 'bookings') loadBookings();
+  if (name === 'giveaway') loadGiveawayEntries();
+}
+
+/* ============================================================
+   DECEMBER GIVEAWAY — live participant list (admin only)
+   ============================================================ */
+let giveawayEntriesUnsubscribe = null;
+let giveawayEntriesLoaded = false;
+
+function loadGiveawayEntries() {
+  const table = document.getElementById('giveawayEntriesTable');
+  const label = document.getElementById('giveawayCountLabel');
+  if (!db || !table || !label) return;
+
+  // Keep one live Firestore listener. New submissions appear without reloading.
+  if (giveawayEntriesUnsubscribe) return;
+
+  label.textContent = 'Loading giveaway entries…';
+  table.innerHTML = '<tr><td colspan="4" class="empty-msg">Loading entries…</td></tr>';
+
+  giveawayEntriesUnsubscribe = db.collection('decemberGiveawayEntries')
+    .orderBy('entryNumber', 'asc')
+    .onSnapshot((snapshot) => {
+      const entries = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+      giveawayEntriesLoaded = true;
+      label.textContent = entries.length + ' participant' + (entries.length === 1 ? '' : 's') + ' registered';
+      if (!entries.length) {
+        table.innerHTML = '<tr><td colspan="4" class="empty-msg">No entries have been submitted yet.</td></tr>';
+        return;
+      }
+
+      table.innerHTML = entries.map((entry) => {
+        const submitted = entry.createdAt && typeof entry.createdAt.toDate === 'function'
+          ? entry.createdAt.toDate().toLocaleString('en-GB')
+          : '—';
+        return '<tr>' +
+          '<td><strong>Player / Entry ' + escapeHtml(entry.entryNumber) + '</strong></td>' +
+          '<td>' + escapeHtml(entry.name || '—') + '</td>' +
+          '<td><strong>' + escapeHtml(entry.guess) + '</strong></td>' +
+          '<td>' + escapeHtml(submitted) + '</td>' +
+          '</tr>';
+      }).join('');
+    }, (error) => {
+      console.error('Could not load giveaway entries:', error);
+      label.textContent = 'Could not load giveaway entries.';
+      table.innerHTML = '<tr><td colspan="4" class="empty-msg">Access denied or the entries collection is unavailable. Check Firestore rules and the Firebase console.</td></tr>';
+      // Permit a manual retry after a transient error.
+      giveawayEntriesUnsubscribe = null;
+    });
 }
 
 /* ============================================================
