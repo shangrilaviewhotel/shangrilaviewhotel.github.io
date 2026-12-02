@@ -325,25 +325,25 @@ Authorized Personnel Only
 
 const firebaseConfig = {
 
-apiKey: "AIzaSyCvcC5ysf6JpJlwmUJBEvXZBl-NSiVD7pw",
+apiKey: "AIzaSyDhwIAmuZrY5Xqo6Ql7LDKxrPiklpG5GTE",
 
 authDomain:
-"shangrilaviewhotel-d0b66.firebaseapp.com",
+"shangrila-booking.firebaseapp.com",
 
 projectId:
-"shangrilaviewhotel-d0b66",
+"shangrila-booking",
 
 storageBucket:
-"shangrilaviewhotel-d0b66.firebasestorage.app",
+"shangrila-booking.firebasestorage.app",
 
 messagingSenderId:
-"991707133444",
+"981170210173",
 
 appId:
-"1:991707133444:web:54b3bd19b63775e90ce751",
+"1:981170210173:web:4d74cb3f6109fe1c0a3814",
 
 measurementId:
-"G-1XQ7L6LM2F"
+"G-ZYB3J8BW72"
 
 };
 
@@ -404,7 +404,7 @@ const user=userCredential.user;
 
 
 
-if(user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()){
+if(user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase() && user.emailVerified){
 
 
 message.style.color="#D4AF37";
@@ -489,7 +489,7 @@ password.type="password";
 auth.onAuthStateChanged((user)=>{
 
 
-if(user && user.email.toLowerCase()===ADMIN_EMAIL.toLowerCase()){
+if(user && user.email.toLowerCase()===ADMIN_EMAIL.toLowerCase() && user.emailVerified){
 
 
 window.location.href="admin.html";
