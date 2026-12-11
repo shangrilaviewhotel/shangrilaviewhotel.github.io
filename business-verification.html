@@ -55,8 +55,37 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:30px}
 <footer>SHANGRI-LA VIEW HOTEL · BUSINESS SERVICES · DEMONSTRATION BUILD</footer>
 <script>
 const form=document.getElementById('application');let current=0,scanDone=false,cameraStream=null;
+const STORAGE_KEY='ssvh_business_verification_application_v1';
 const pages=[...document.querySelectorAll('.page')],steps=[...document.querySelectorAll('.step')],back=document.getElementById('back'),next=document.getElementById('next');
-function show(){pages.forEach((p,i)=>p.classList.toggle('hidden',i!==current));steps.forEach((s,i)=>{s.classList.toggle('active',i===current);s.classList.toggle('done',i<current)});back.disabled=current===0;next.textContent=current===3?'Finish & submit application':'Continue';}
+function saveProgress(submitted=false){
+  try{
+    const values={};
+    [...form.elements].forEach(el=>{if(!el.name||el.name==='_subject')return;values[el.name]=el.type==='checkbox'?el.checked:el.value;});
+    localStorage.setItem(STORAGE_KEY,JSON.stringify({values,current,scanDone,submitted,updatedAt:Date.now()}));
+  }catch(error){console.warn('Unable to save application progress on this browser.',error);}
+}
+function restoreProgress(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+    if(!saved||!saved.values)return false;
+    [...form.elements].forEach(el=>{
+      if(!el.name||!(el.name in saved.values))return;
+      if(el.type==='checkbox')el.checked=!!saved.values[el.name];else el.value=saved.values[el.name];
+    });
+    current=Math.max(0,Math.min(3,Number(saved.current)||0));
+    scanDone=!!saved.scanDone;
+    if(saved.submitted){
+      summary();
+      form.classList.add('hidden');
+      document.querySelector('.steps').classList.add('hidden');
+      document.querySelector('.layout').style.gridTemplateColumns='1fr';
+      document.getElementById('done').classList.remove('hidden');
+      return 'submitted';
+    }
+    return true;
+  }catch(error){console.warn('Unable to restore saved application progress.',error);return false;}
+}
+function show(){pages.forEach((p,i)=>p.classList.toggle('hidden',i!==current));steps.forEach((s,i)=>{s.classList.toggle('active',i===current);s.classList.toggle('done',i<current)});back.disabled=current===0;next.textContent=current===3?'Finish & submit application':'Continue';saveProgress();}
 function valid(){const inputs=[...pages[current].querySelectorAll('[required]')];for(const el of inputs){if(el.type==='checkbox'&&!el.checked||el.type!=='checkbox'&&!el.checkValidity()){el.reportValidity();return false}}return true}
 function summary(){const names=[['fullName','Applicant name'],['role','Position'],['email','Email address'],['phone','Phone number'],['address','Contact address'],['businessName','Registered business name'],['cacNumber','CAC registration number'],['businessType','Business structure'],['businessAddress','Registered business address'],['category','Business category'],['website','Website']];const html=names.map(([n,label])=>{const e=form.elements[n];const value=(e.value||'Not provided').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));return '<p><b>'+label+':</b> '+value+'</p>'}).join('')+'<p><b>Face verification:</b> Camera check completed</p>';document.getElementById('summary').innerHTML=html;document.getElementById('finalSummary').innerHTML=html;}
 async function submitApplication(){
@@ -67,6 +96,7 @@ async function submitApplication(){
     const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});
     const result=await response.json().catch(()=>({}));
     if(!response.ok)throw new Error(result.errors?.map(error=>error.message).join(', ')||'Submission failed. Please try again.');
+    saveProgress(true);
     form.classList.add('hidden');
     document.querySelector('.steps').classList.add('hidden');
     document.querySelector('.layout').style.gridTemplateColumns='1fr';
@@ -77,8 +107,9 @@ async function submitApplication(){
     button.textContent='Finish & submit application';
   }
 }
+form.addEventListener('input',()=>saveProgress());form.addEventListener('change',()=>saveProgress());
 next.addEventListener('click',()=>{if(!valid())return;if(current===2&&!scanDone){alert('Complete the identity interface demonstration first.');return}if(current===3){submitApplication();return}current++;if(current===3)summary();show()});
 back.addEventListener('click',()=>{if(current>0){current--;show()}});
 document.getElementById('scanBtn').addEventListener('click',async e=>{const btn=e.currentTarget,status=document.getElementById('scanStatus'),video=document.getElementById('cameraPreview'),placeholder=document.getElementById('cameraPlaceholder');btn.disabled=true;status.textContent='Requesting camera permission…';try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('Camera access is not supported by this browser.');cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});video.srcObject=cameraStream;video.style.display='block';placeholder.classList.add('hidden');await video.play();status.textContent='Camera active…';window.setTimeout(()=>{if(cameraStream){cameraStream.getTracks().forEach(track=>track.stop());cameraStream=null;}video.srcObject=null;video.style.display='none';placeholder.classList.remove('hidden');scanDone=true;status.textContent='Camera check complete';current=3;summary();show();},3000);}catch(err){status.textContent=err.name==='NotAllowedError'?'Camera permission was denied. Please allow camera access and try again.':'Camera unavailable. Check browser permissions and try again.';btn.disabled=false;}});window.addEventListener('pagehide',()=>{if(cameraStream){cameraStream.getTracks().forEach(track=>track.stop());cameraStream=null;}});
-show();
+const restored=restoreProgress();if(restored!=='submitted')show();
 </script></body></html>
