@@ -128,11 +128,11 @@ footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-siz
 <div class="page hidden" data-page="3"><h2>Review & submission</h2><p class="sub">Review your information before submitting your application.</p><div class="summary" id="summary"></div><label style="display:flex;gap:9px;align-items:flex-start;font-weight:400"><input id="consent" name="consent" type="checkbox" value="Confirmed" style="width:auto;margin-top:4px" required><span>I confirm that the information supplied is accurate and understand that payment does not guarantee approval or a verified badge.</span></label></div>
 <div class="actions"><button type="button" class="btn secondary" id="back" disabled>Back</button><button type="button" class="btn primary" id="next">Continue</button></div>
 </form>
-<div id="done" class="hidden"><h2>Verification Payment Review</h2><div class="notice" style="margin:18px 0"><strong>APPLICATION STATUS: PENDING — AWAITING PAYMENT</strong></div><p class="sub">Your application details have been submitted successfully to our verification team. Review the details below and complete the annual listing payment.</p><h3 style="font:400 20px Georgia,serif;margin:22px 0 10px">Submitted application details</h3><div class="summary" id="finalSummary"></div><div class="summary" style="margin-top:18px"><div class="hint">ANNUAL BUSINESS VERIFICATION SUBSCRIPTION</div><div class="price">₦18,000 <span style="font:13px system-ui;color:#68756f">/ year</span></div><p class="hint">Subscription duration: 12 months</p><a class="btn primary" href="https://paystack.shop/pay/1t13u75bdt" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;margin-top:10px">MAKE PAYMENT</a></div><p class="hint" style="margin-top:16px">Your application was submitted before payment. Keep your Paystack receipt or transaction reference. Payment does not guarantee approval; verification remains subject to review.</p></div>
+<div id="done" class="hidden"><div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap"><h2>Verification Payment Review</h2><button type="button" class="btn secondary" id="editApplication">EDIT APPLICATION</button></div><div class="notice" style="margin:18px 0"><strong>APPLICATION STATUS: PENDING — AWAITING PAYMENT</strong></div><p class="sub">Your application details have been submitted successfully to our verification team. Review the details below and complete the annual listing payment.</p><h3 style="font:400 20px Georgia,serif;margin:22px 0 10px">Submitted application details</h3><div class="summary" id="finalSummary"></div><div class="summary" style="margin-top:18px"><div class="hint">ANNUAL BUSINESS VERIFICATION SUBSCRIPTION</div><div class="price">₦18,000 <span style="font:13px system-ui;color:#68756f">/ year</span></div><p class="hint">Subscription duration: 12 months</p><a class="btn primary" href="https://paystack.shop/pay/1t13u75bdt" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;margin-top:10px">MAKE PAYMENT</a></div><p class="hint" style="margin-top:16px">Your application was submitted before payment. Keep your Paystack receipt or transaction reference. Payment does not guarantee approval; verification remains subject to review.</p></div>
 </section></div></main>
 <footer>CAC BUSINESS VERIFICATION · BUSINESS REGISTRATION &amp; ANNUAL LISTING</footer>
 <script>
-const form=document.getElementById('application');let current=0,scanDone=false,cameraStream=null;
+const form=document.getElementById('application');let current=0,scanDone=false,cameraStream=null,editMode=false;
 const STORAGE_KEY='ssvh_business_verification_application_v1';
 const pages=[...document.querySelectorAll('.page')],steps=[...document.querySelectorAll('.step')],back=document.getElementById('back'),next=document.getElementById('next');
 function saveProgress(submitted=false){
@@ -163,11 +163,13 @@ function restoreProgress(){
     return true;
   }catch(error){console.warn('Unable to restore saved application progress.',error);return false;}
 }
-function show(){pages.forEach((p,i)=>p.classList.toggle('hidden',i!==current));steps.forEach((s,i)=>{s.classList.toggle('active',i===current);s.classList.toggle('done',i<current)});back.disabled=current===0;next.textContent=current===3?'Finish & submit application':'Continue';saveProgress();}
+function show(){pages.forEach((p,i)=>p.classList.toggle('hidden',i!==current));steps.forEach((s,i)=>{s.classList.toggle('active',i===current);s.classList.toggle('done',i<current)});back.disabled=current===0;next.textContent=current===3?(editMode?'Save changes & return to payment':'Finish & submit application'):'Continue';saveProgress();}
 function valid(){const inputs=[...pages[current].querySelectorAll('[required]')];for(const el of inputs){if(el.type==='checkbox'&&!el.checked||el.type!=='checkbox'&&!el.checkValidity()){el.reportValidity();return false}}return true}
 function summary(){const names=[['fullName','Applicant name'],['role','Position'],['email','Email address'],['phone','Phone number'],['address','Contact address'],['businessName','Registered business name'],['cacNumber','CAC registration number'],['businessType','Business structure'],['businessAddress','Registered business address'],['category','Business category'],['website','Website']];const html=names.map(([n,label])=>{const e=form.elements[n];const value=(e.value||'Not provided').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));return '<p><b>'+label+':</b> '+value+'</p>'}).join('')+'<p><b>Face verification:</b> Camera check completed</p>';document.getElementById('summary').innerHTML=html;document.getElementById('finalSummary').innerHTML=html;}
 async function submitApplication(){
   const button=next;
+  const subjectField=form.querySelector('[name="_subject"]');
+  if(subjectField)subjectField.value=editMode?'Business Verification Application — Corrected Details':'New Business Verification Application';
   button.disabled=true;
   button.textContent='Submitting…';
   try{
@@ -175,6 +177,7 @@ async function submitApplication(){
     const result=await response.json().catch(()=>({}));
     if(!response.ok)throw new Error(result.errors?.map(error=>error.message).join(', ')||'Submission failed. Please try again.');
     saveProgress(true);
+    editMode=false;
     form.classList.add('hidden');
     document.querySelector('.steps').classList.add('hidden');
     document.querySelector('.layout').style.gridTemplateColumns='1fr';
@@ -189,5 +192,6 @@ form.addEventListener('input',()=>saveProgress());form.addEventListener('change'
 next.addEventListener('click',()=>{if(!valid())return;if(current===2&&!scanDone){alert('Complete the identity interface demonstration first.');return}if(current===3){submitApplication();return}current++;if(current===3)summary();show()});
 back.addEventListener('click',()=>{if(current>0){current--;show()}});
 document.getElementById('scanBtn').addEventListener('click',async e=>{const btn=e.currentTarget,status=document.getElementById('scanStatus'),video=document.getElementById('cameraPreview'),placeholder=document.getElementById('cameraPlaceholder');btn.disabled=true;status.textContent='Requesting camera permission…';try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('Camera access is not supported by this browser.');cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});video.srcObject=cameraStream;video.style.display='block';placeholder.classList.add('hidden');await video.play();status.textContent='Camera active…';window.setTimeout(()=>{if(cameraStream){cameraStream.getTracks().forEach(track=>track.stop());cameraStream=null;}video.srcObject=null;video.style.display='none';placeholder.classList.remove('hidden');scanDone=true;status.textContent='Camera check complete';current=3;summary();show();},3000);}catch(err){status.textContent=err.name==='NotAllowedError'?'Camera permission was denied. Please allow camera access and try again.':'Camera unavailable. Check browser permissions and try again.';btn.disabled=false;}});window.addEventListener('pagehide',()=>{if(cameraStream){cameraStream.getTracks().forEach(track=>track.stop());cameraStream=null;}});
+document.getElementById('editApplication').addEventListener('click',()=>{editMode=true;document.getElementById('done').classList.add('hidden');form.classList.remove('hidden');document.querySelector('.steps').classList.remove('hidden');document.querySelector('.layout').style.gridTemplateColumns='';current=0;show();window.scrollTo({top:0,behavior:'smooth'});});
 const restored=restoreProgress();if(restored!=='submitted')show();
 </script></body></html>
