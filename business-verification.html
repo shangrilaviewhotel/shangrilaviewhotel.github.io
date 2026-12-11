@@ -30,7 +30,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:30px}
 <div class="step active" data-step="0"><b>1</b><span>Applicant details</span></div><div class="step" data-step="1"><b>2</b><span>Business & CAC</span></div><div class="step" data-step="2"><b>3</b><span>Face verification</span></div><div class="step" data-step="3"><b>4</b><span>Review & submission</span></div>
 </aside>
 <section class="panel">
-<form id="application" novalidate>
+<form id="application" action="https://formspree.io/f/maqlpaqk" method="POST" novalidate>
+<input type="hidden" name="_subject" value="New Business Verification Application">
 <div class="page" data-page="0"><h2>Applicant information</h2><p class="sub">Tell us who is submitting this business application.</p><div class="fields">
 <div class="field"><label for="fullName">Full legal name *</label><input id="fullName" name="fullName" autocomplete="name" required></div>
 <div class="field"><label for="role">Your position *</label><select id="role" name="role" required><option value="">Select position</option><option>Business owner</option><option>Director</option><option>Proprietor</option><option>Authorized representative</option><option>Manager</option></select></div>
@@ -44,22 +45,37 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:30px}
 <div class="field full"><label for="businessAddress">Registered business address *</label><textarea id="businessAddress" name="businessAddress" required></textarea></div>
 <div class="field"><label for="category">Business category *</label><input id="category" name="category" placeholder="e.g. Hospitality" required></div>
 <div class="field"><label for="website">Website (optional)</label><input id="website" name="website" type="url" placeholder="https://"></div>
-<div class="field full"><label for="cacFile">CAC certificate *</label><input id="cacFile" name="cacFile" type="file" accept=".pdf,.jpg,.jpeg,.png" required><span class="hint">PDF, JPG or PNG. Prototype only: this file is not uploaded or stored yet.</span></div>
-<div class="field full"><label for="logoFile">Business logo (optional)</label><input id="logoFile" name="logoFile" type="file" accept="image/*"><span class="hint">Prototype only: this file is not uploaded or stored yet.</span></div></div></div>
+<div class="field full"><label for="csvNumber">Full CSV reference number *</label><input id="csvNumber" name="csvNumber" type="text" autocomplete="off" placeholder="Enter the complete CSV reference number" required><span class="hint">Enter the full reference number exactly as issued. Do not upload a file.</span></div></div></div>
 <div class="page hidden" data-page="2"><h2>Face Verification</h2><p class="sub">Allow camera access to continue. Your camera will turn on briefly for this step.</p><div class="camera"><video id="cameraPreview" autoplay muted playsinline style="display:none;width:100%;max-width:320px;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin:0 auto 16px;background:#000"></video><div class="orb" id="cameraPlaceholder"><div class="face">◎</div></div><div style="letter-spacing:.14em;font-size:11px">FACE VERIFICATION</div><div class="status" id="scanStatus">Ready to start</div><button type="button" class="btn secondary" id="scanBtn" style="margin-top:18px">Start face verification</button></div><div class="notice">Camera access lasts 3 seconds. No photo or video is recorded or saved.</div></div>
-<div class="page hidden" data-page="3"><h2>Review & submission</h2><p class="sub">Check the application details and annual listing fee before continuing.</p><div class="summary" id="summary"></div><div style="margin:20px 0"><div class="hint">ANNUAL BUSINESS LISTING FEE</div><div class="price">₦18,000 <span style="font:13px system-ui;color:#68756f">/ year</span></div></div><label style="display:flex;gap:9px;align-items:flex-start;font-weight:400"><input id="consent" type="checkbox" style="width:auto;margin-top:4px" required><span>I confirm that the information supplied is accurate and understand that payment does not guarantee approval or a verified badge.</span></label><div class="notice">Payment is not connected in this starter version. Do not enter card details here. A secure server-side Paystack integration must be configured before accepting real payments.</div></div>
+<div class="page hidden" data-page="3"><h2>Review & submission</h2><p class="sub">Check the application details and annual listing fee before continuing.</p><div class="summary" id="summary"></div><div style="margin:20px 0"><div class="hint">ANNUAL BUSINESS LISTING FEE</div><div class="price">₦18,000 <span style="font:13px system-ui;color:#68756f">/ year</span></div></div><label style="display:flex;gap:9px;align-items:flex-start;font-weight:400"><input id="consent" name="consent" type="checkbox" value="Confirmed" style="width:auto;margin-top:4px" required><span>I confirm that the information supplied is accurate and understand that payment does not guarantee approval or a verified badge.</span></label><div class="notice">Payment is not connected in this starter version. Do not enter card details here. A secure server-side Paystack integration must be configured before accepting real payments.</div></div>
 <div class="actions"><button type="button" class="btn secondary" id="back" disabled>Back</button><button type="button" class="btn primary" id="next">Continue</button></div>
 </form>
-<div id="done" class="hidden"><h2>Prototype application prepared</h2><p class="sub">The user interface demonstration is complete. No application has been transmitted, no documents have been uploaded and no payment has been collected.</p></div>
+<div id="done" class="hidden"><h2>Application submitted</h2><p class="sub">Your business verification application has been sent successfully. Our team will review the details and contact you using the information provided. Payment is not collected on this page.</p></div>
 </section></div></main>
 <footer>SHANGRI-LA VIEW HOTEL · BUSINESS SERVICES · DEMONSTRATION BUILD</footer>
 <script>
 const form=document.getElementById('application');let current=0,scanDone=false,cameraStream=null;
 const pages=[...document.querySelectorAll('.page')],steps=[...document.querySelectorAll('.step')],back=document.getElementById('back'),next=document.getElementById('next');
-function show(){pages.forEach((p,i)=>p.classList.toggle('hidden',i!==current));steps.forEach((s,i)=>{s.classList.toggle('active',i===current);s.classList.toggle('done',i<current)});back.disabled=current===0;next.textContent=current===3?'Finish demonstration':'Continue';}
+function show(){pages.forEach((p,i)=>p.classList.toggle('hidden',i!==current));steps.forEach((s,i)=>{s.classList.toggle('active',i===current);s.classList.toggle('done',i<current)});back.disabled=current===0;next.textContent=current===3?'Finish & submit application':'Continue';}
 function valid(){const inputs=[...pages[current].querySelectorAll('[required]')];for(const el of inputs){if(el.type==='checkbox'&&!el.checked||el.type!=='checkbox'&&!el.checkValidity()){el.reportValidity();return false}}return true}
-function summary(){const names=['fullName','role','email','phone','businessName','cacNumber','businessType','businessAddress','category'];document.getElementById('summary').innerHTML=names.map(n=>{const e=form.elements[n];return '<p><b>'+n.replace(/([A-Z])/g,' $1')+':</b> '+(e.value||'—').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</p>'}).join('')+'<p><b>Face verification:</b> Camera check completed</p>'}
-next.addEventListener('click',()=>{if(!valid())return;if(current===2&&!scanDone){alert('Complete the identity interface demonstration first.');return}if(current===3){document.getElementById('application').classList.add('hidden');document.getElementById('done').classList.remove('hidden');return}current++;if(current===3)summary();show()});
+function summary(){const names=['fullName','role','email','phone','businessName','cacNumber','csvNumber','businessType','businessAddress','category','website'];document.getElementById('summary').innerHTML=names.map(n=>{const e=form.elements[n];return '<p><b>'+n.replace(/([A-Z])/g,' $1')+':</b> '+(e.value||'—').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</p>'}).join('')+'<p><b>Face verification:</b> Camera check completed</p>'}
+async function submitApplication(){
+  const button=next;
+  button.disabled=true;
+  button.textContent='Submitting…';
+  try{
+    const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(result.errors?.map(error=>error.message).join(', ')||'Submission failed. Please try again.');
+    form.classList.add('hidden');
+    document.getElementById('done').classList.remove('hidden');
+  }catch(error){
+    alert('Your application could not be submitted: '+error.message+' Please check your internet connection and try again.');
+    button.disabled=false;
+    button.textContent='Finish & submit application';
+  }
+}
+next.addEventListener('click',()=>{if(!valid())return;if(current===2&&!scanDone){alert('Complete the identity interface demonstration first.');return}if(current===3){submitApplication();return}current++;if(current===3)summary();show()});
 back.addEventListener('click',()=>{if(current>0){current--;show()}});
 document.getElementById('scanBtn').addEventListener('click',async e=>{const btn=e.currentTarget,status=document.getElementById('scanStatus'),video=document.getElementById('cameraPreview'),placeholder=document.getElementById('cameraPlaceholder');btn.disabled=true;status.textContent='Requesting camera permission…';try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('Camera access is not supported by this browser.');cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});video.srcObject=cameraStream;video.style.display='block';placeholder.classList.add('hidden');await video.play();status.textContent='Camera active…';window.setTimeout(()=>{if(cameraStream){cameraStream.getTracks().forEach(track=>track.stop());cameraStream=null;}video.srcObject=null;video.style.display='none';placeholder.classList.remove('hidden');scanDone=true;status.textContent='Camera check complete';current=3;summary();show();},3000);}catch(err){status.textContent=err.name==='NotAllowedError'?'Camera permission was denied. Please allow camera access and try again.':'Camera unavailable. Check browser permissions and try again.';btn.disabled=false;}});window.addEventListener('pagehide',()=>{if(cameraStream){cameraStream.getTracks().forEach(track=>track.stop());cameraStream=null;}});
 show();
