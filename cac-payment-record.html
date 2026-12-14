@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAC Verification Payment Record | Shangri-La View Hotel</title>
+<style>
+:root{--ink:#202a31;--muted:#66737b;--gold:#b28b50;--line:#e8e4dc;--paper:#fff;--bg:#f3f1ec}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif;padding:28px 14px}
+.wrap{max-width:760px;margin:auto}.top{text-align:center;margin:8px 0 22px}.top img{width:70px;height:70px;object-fit:contain;border-radius:50%;background:#fff}.brand{font-size:20px;letter-spacing:1.3px;font-weight:700;margin:10px 0 2px}.sub{color:var(--muted);font-size:12px;letter-spacing:1.4px;text-transform:uppercase}
+.receipt{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 12px 35px #18232a0c}.band{height:5px;background:var(--gold)}.inner{padding:30px}.heading{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:20px}.heading h1{font-size:22px;margin:0 0 5px}.heading p{margin:0;color:var(--muted);font-size:13px}.tag{font-size:11px;font-weight:700;letter-spacing:.5px;padding:7px 10px;border-radius:20px;background:#fff4df;color:#8b5c16;white-space:nowrap}
+.amount{text-align:center;padding:25px 10px 22px;border-bottom:1px solid var(--line)}.amount small{display:block;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;font-size:11px}.amount strong{display:block;font-size:38px;letter-spacing:-1px;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;padding:24px 0}.field small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px}.field b{font-size:14px;overflow-wrap:anywhere}
+.note{background:#f8f6f1;border:1px solid var(--line);border-radius:9px;padding:14px 16px;color:#4c565c;font-size:12px}.note strong{display:block;color:#303b41;margin-bottom:4px}.foot{padding:18px 30px 24px;text-align:center;color:var(--muted);font-size:11px}.actions{display:flex;justify-content:center;gap:10px;margin:18px 0 0}.btn{border:0;border-radius:8px;padding:11px 17px;font-weight:700;cursor:pointer;background:#26343b;color:white}.btn.alt{background:#fff;color:#26343b;border:1px solid #ccd1d2}
+@media(max-width:560px){body{padding:16px 10px}.inner{padding:22px 18px}.heading{display:block}.tag{display:inline-block;margin-top:12px}.grid{grid-template-columns:1fr 1fr;gap:16px}.amount strong{font-size:33px}}
+@media print{body{background:#fff;padding:0}.wrap{max-width:none}.receipt{box-shadow:none;border:0}.actions{display:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+<img src="SSVH.jpg" alt="Shangri-La View Hotel logo">
+<div class="brand">SHANGRI-LA VIEW HOTEL</div><div class="sub">Payment record</div>
+</header>
+<section class="receipt">
+<div class="band"></div><div class="inner">
+<div class="heading"><div><h1>CAC Business Verification</h1><p>Payment record for business verification processing</p></div><span class="tag">PAYER-REPORTED PAYMENT</span></div>
+<div class="amount"><small>Amount reported paid</small><strong>₦18,000.00</strong></div>
+<div class="grid">
+<div class="field"><small>Business / beneficiary purpose</small><b>Shangri-La View Hotel</b></div>
+<div class="field"><small>Payment channel stated</small><b>OPay</b></div>
+<div class="field"><small>Payer account</small><b>•••• ••• 9138</b></div>
+<div class="field"><small>Date stated by payer</small><b>14 December 2026</b></div>
+<div class="field"><small>Time stated by payer</small><b>7:30 p.m. (WAT)</b></div>
+<div class="field"><small>Hotel record reference</small><b>SSVH-CAC-141226-1830</b></div>
+</div>
+<div class="note"><strong>Verification notice</strong>This is an internal hotel payment record prepared from information supplied by the payer. The payment was reported as successful; this page is not an OPay-issued receipt, does not contain a bank transaction reference, and does not independently verify settlement. Retain the original bank/app transaction record if one becomes available.</div>
+</div>
+<footer class="foot">Shangri-La View Hotel · CAC Business Verification · Internal record</footer>
+</section>
+<div class="actions"><button class="btn" onclick="window.print()">Print / Save as PDF</button><button class="btn alt" onclick="history.back()">Back</button></div>
+</main>
+</body></html>
